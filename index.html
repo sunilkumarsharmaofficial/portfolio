@@ -13,9 +13,9 @@ HOW TO UPDATE
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Sunil Kumar Sharma’s Portfolio</title>
-<meta name="description" content="A Class 12 student from Bihar who builds AI and n8n automations. Explore my projects with screenshots, the books I have read and my school record.">
+<meta name="description" content="I am a Class 12 student from Bihar who builds automation projects with n8n, Python and AI. Here I explain my projects with screenshots, list the books I have read and share my school record.">
 <meta property="og:title" content="Sunil Kumar Sharma’s projects">
-<meta property="og:description" content="A Class 12 student from Bihar. My AI and automation projects, with screenshots of how each one works.">
+<meta property="og:description" content="Class 12 student from Bihar. My AI and n8n automation projects, with screenshots of how each workflow runs.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚙️%3C/text%3E%3C/svg%3E">
 <style>
@@ -118,7 +118,7 @@ h1+.lead{margin-top:1.1rem}
 
 <button type="button" class="bot-btn" id="botb" aria-expanded="false" aria-controls="bot">💬 Ask about my projects</button>
 <section class="bot" id="bot" role="dialog" aria-label="Ask about my projects" hidden>
-<div class="bot-h"><div><b>Ask about my projects</b><p id="botnote">Every answer here is written in advance by me, based on this site. It is not a live AI chat.</p></div><button type="button" class="bot-x" id="botx" aria-label="Close chat">×</button></div>
+<div class="bot-h"><div><b>Ask about my projects</b><p id="botnote">Every answer here is pre-written by me based on this site. It is not a live AI chat.</p></div><button type="button" class="bot-x" id="botx" aria-label="Close chat">×</button></div>
 <div class="bot-log" id="botlog" role="log" aria-live="polite"></div>
 <div class="chips" id="botchips" aria-label="Quick questions"></div>
 <div class="bot-f" id="botf"><input id="boti" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Type a question" aria-label="Your question"><button type="button" id="bots">Send</button></div>
@@ -126,45 +126,45 @@ h1+.lead{margin-top:1.1rem}
 <script>
 /* ================= CONTENT: edit this part ================= */
 const S={name:"Sunil Kumar Sharma",
- intro:"I am a Class 12 student from Bihar, and I spend much of my free time building small automations with n8n, Python and AI APIs. None of it began as a grand plan. Each project started with one simple question: can software handle a real, tedious task for a real person? So far I have tried it on missed calls at a dental clinic, product videos for reels, and garbage lying uncollected on the street. Below, I walk through every workflow, with screenshots of how it actually runs."};
+ intro:"I am a Class 12 student from Bihar. In my free time, I build automation systems using n8n, Python and AI tools. I started each project to see if software could handle a real, repetitive task on its own. So far, I have built an AI voice receptionist for dental clinics, an AliExpress product video to reel pipeline, and a Telegram bot for reporting street garbage. Below, I have explained each project along with screenshots of how the workflows run."};
 
 const PROJECTS=[
  {short:"Nancy AI",title:"Nancy AI: Voice Receptionist for Dental Clinics",status:"Working Prototype",
-  summary:"A busy front desk misses calls, and every missed call can mean a patient who never comes back. Nancy is my attempt at fixing that. She is an AI receptionist built on n8n, Vapi, OpenAI GPT-4.1, ElevenLabs and Google Sheets. The dentist receives an email with a demo number, calls it while pretending to be a patient, and Nancy books the appointment right there on the call. Seconds later, the booking details land in the dentist’s inbox along with a link to a 7-day trial.",
+  summary:"Dental clinics often miss patient calls when the front desk is busy. I built Nancy to handle those missed calls. It is an AI voice receptionist made with n8n, Vapi, OpenAI GPT-4.1, ElevenLabs and Google Sheets. The system sends a demo email with a phone number to a dental clinic. When the dentist calls that number as a test patient, Nancy talks to them and takes the appointment details on the call. A few seconds later, the booking details reach the dentist's inbox along with a link for a 7-day trial.",
   walk:[
-   {t:"Finding clinics and sending the demo email",src:"images/nancy-1-outreach.jpg",x:"The first n8n workflow reads a clinic’s website and email address from Google Sheets and scrapes the homepage. Gemini then uses that text to write a short, personalised email about missed patient calls, with a phone number the dentist can ring to test Nancy live. Once the email goes out, the workflow adds the clinic to a second sheet called “Sent Mails”."},
-   {t:"Taking the test call in Vapi",src:"images/nancy-2-vapi-agent.jpg",x:"When the dentist calls, Nancy answers through Vapi. Soniox converts speech to text, GPT-4.1 handles the conversation, and an ElevenLabs voice called Sarah does the talking. Nancy asks for the caller’s name, phone number, dental problem and preferred time slot. Just before the call ends, she also asks for the clinic’s name, so the system knows where to send the confirmation."},
-   {t:"Sending the call details to n8n",src:"images/nancy-3-vapi-tool.jpg",x:"While the call is still on, a Vapi function tool collects six details: phone, clientName, clinicName, dentalIssue, startDateTime and endDateTime. It posts them straight to a webhook URL in my n8n account."},
-   {t:"Matching the clinic name",src:"images/nancy-4-name-match.jpg",x:"Speech to text does not always spell names correctly, so a second n8n workflow compares the clinic name the caller said with the “Sent Mails” sheet. A match triggers the confirmation email. If there is no match, Nancy politely asks the caller to repeat the name."},
-   {t:"The confirmation email and the $30 trial",src:"images/nancy-5-proof-email.jpg",x:"Moments after the call ends, the dentist receives an email showing exactly what they just did: patient name, issue and time slot (in my test, Jaw Pain, 10:00 to 10:30 AM). The headline, “Boom! Another Appointment Booked”, is deliberately catchy. It makes the system look like it keeps booking one patient after another. The email also says only two spots are left, which nudges the dentist to act quickly, and a button starts a 7-day trial for $30 on Gumroad."},
-   {t:"The welcome guide and the clinic activation form",src:"images/nancy-6-onboarding-pdf.jpg",x:"Once a clinic pays the $30 on Gumroad, this welcome guide reaches them automatically. It lists three simple steps: open the onboarding form, fill in the clinic’s details, and wait while Nancy is set up, which the guide promises will happen within 24 hours. The form is a Google Form, and it is the only manual part of the whole process. It asks for the clinic’s email and legal name, the main reception number for call forwarding, and the email used for calendar sync. It also asks whether the clinic accepts walk-ins and emergencies, whether it treats adults, children or both, which insurance plans it takes, and what offer new patients get: a free first exam or a standard consultation fee. Every submission reaches me, and I switch the system on within 24 hours."}],
+   {t:"Finding clinics and sending the demo email",src:"images/nancy-1-outreach.jpg",x:"The first n8n workflow reads a clinic's website and email from Google Sheets and scrapes its homepage. Gemini uses that text to write a short email about missed patient calls, along with a phone number the dentist can call to test Nancy live. After sending the email, the workflow saves the clinic in another sheet called Sent Mails."},
+   {t:"Taking the test call in Vapi",src:"images/nancy-2-vapi-agent.jpg",x:"When the dentist calls, Nancy picks up through Vapi. Soniox converts speech to text, GPT-4.1 handles the reply, and an ElevenLabs voice named Sarah speaks back. Nancy asks for the caller's name, phone number, dental problem and preferred time slot. Before ending the call, she asks for the clinic name so the system knows where to send the confirmation email."},
+   {t:"Sending the call details to n8n",src:"images/nancy-3-vapi-tool.jpg",x:"During the call, a Vapi function tool collects six details: phone, clientName, clinicName, dentalIssue, startDateTime and endDateTime. It sends all of them directly to my n8n webhook URL."},
+   {t:"Matching the clinic name",src:"images/nancy-4-name-match.jpg",x:"Speech to text sometimes misspells names, so a second n8n workflow matches the clinic name from the call with my Sent Mails sheet. If it matches, the confirmation email goes out. If it does not match, Nancy asks the caller to repeat the clinic name."},
+   {t:"The confirmation email and the $30 trial",src:"images/nancy-5-proof-email.jpg",x:"A few seconds after the call ends, the dentist gets an email with the exact details from their test call: patient name, dental problem and time slot (in my test, Jaw Pain, 10:00 to 10:30 AM). This shows them how the booking flow works right away, and a button in the email lets them start a 7-day trial for $30 on Gumroad."},
+   {t:"The welcome guide and the clinic activation form",src:"images/nancy-6-onboarding-pdf.jpg",x:"After a clinic pays $30 on Gumroad, they automatically receive a welcome guide. It gives three steps: open the setup form, fill in the clinic details, and wait up to 24 hours for setup. The form is a Google Form, which is the only manual step in the whole flow. It asks for the clinic email, legal name, main phone number for call forwarding and calendar email. It also asks about walk-ins, emergencies, adult or child patients, insurance plans and new patient offers. When a form is submitted, it comes to me and I set up the system within 24 hours."}],
   stack:["n8n","Vapi","OpenAI GPT-4.1","ElevenLabs","Soniox","Gemini","Google Sheets","Gumroad"]},
  {short:"Reel Pipeline",title:"AliExpress Product Video to Reel Pipeline",status:"Active Pipeline",
-  summary:"Making short product reels by hand is slow work, so I tried to automate most of it. This pipeline uses n8n, Python, Gemini and Telegram. It collects product videos from AliExpress, throws away the weak clips, writes a script that fits the exact length of the video, records a voiceover, and merges everything with background music on a server. I still review every clip myself on Telegram before it moves ahead.",
+  summary:"Making short product reels manually takes a lot of time, so I automated most of the steps. This pipeline uses n8n, Python, Gemini and Telegram. It collects product videos from AliExpress, removes weak clips, writes a script matching the exact video length, generates a voiceover and merges everything with background music on a server. I still check every clip myself on Telegram before it moves to the next step.",
   walk:[
-   {t:"Collecting product links with Chrome automation",src:"images/reel-1-product-url.jpg",x:"The first workflow picks an unused keyword from Google Sheets, opens Chrome on my laptop, searches AliExpress and scrolls down the results to collect product URLs. If it finds any, it loops through them and saves each link back into the sheet."},
-   {t:"Filtering for videos and sending them to Telegram",src:"images/reel-2-send-to-telegram.jpg",x:"Next, the workflow visits each product page and skips the ones without a video. Gemini then judges whether the clip is good enough for a short reel. Clips that pass trigger a webhook workflow, which downloads the raw video, sends it to my Telegram bot for a quick look and marks that row as sent."},
-   {t:"Review, script, voiceover and merge",src:"images/reel-3-final-step.jpg",x:"The clip arrives on my Telegram and I watch it. If I reject it, the workflow simply moves to the next video. If I like it, I trim it in CapCut and send it back. The workflow measures the exact duration so that Gemini can write a script of the right length, then it generates an MP3 voiceover, clears the temporary files and merges the video, voiceover and background music on a server. After I add captions and reply “Done”, the final reel is uploaded to Google Drive and its affiliate link is logged in Google Sheets."}],
-  road:"Next, I am adding scheduled daily uploads to Instagram, plus an n8n workflow that takes the post ID and automatically sends the affiliate link by DM to anyone who comments.",
+   {t:"Collecting product links with Chrome automation",src:"images/reel-1-product-url.jpg",x:"The first workflow takes an unused keyword from Google Sheets, opens Chrome on my laptop, searches AliExpress and scrolls the page to collect product links. When it finds links, it saves each one back into the sheet."},
+   {t:"Filtering for videos and sending them to Telegram",src:"images/reel-2-send-to-telegram.jpg",x:"Next, the workflow opens each product page and skips pages that do not have a video. Gemini checks if the video is good enough for a short reel. The videos that pass trigger a webhook workflow, which downloads the raw clip, sends it to my Telegram bot for review and marks that row as sent."},
+   {t:"Review, script, voiceover and merge",src:"images/reel-3-final-step.jpg",x:"I watch the clip on Telegram. If I reject it, the workflow moves to the next video. If I approve it, I trim it in CapCut and send it back. The workflow checks the exact duration so Gemini can write a script of the right length, then generates an MP3 voiceover, deletes temporary files and merges the video, voiceover and background music on a server. After I add captions and reply Done, the final reel goes to Google Drive and its affiliate link is saved in Google Sheets."}],
+  road:"Next, I am adding scheduled daily uploads to Instagram, along with an n8n workflow that reads the post ID and sends the affiliate link in DM when someone comments.",
   stack:["n8n","Python","Chrome Automation","Gemini AI","Google TTS","Audio & Video Merge Server","Telegram Bot API","CapCut","Google Drive & Sheets"]},
  {short:"Report Trash",title:"Report Trash: Telegram Bot for Street Garbage",status:"Working Prototype",
-  summary:"Uncollected garbage on the roadside is a common sight in towns like Darbhanga. I wanted to make reporting it as easy as sending a photo. So I built a Telegram bot where anyone can send a picture of the garbage along with a live GPS pin. Gemini Vision confirms that the photo shows real outdoor garbage, and a 2-minute timer makes sure the pin is shared from the spot itself. Only then is the street address logged in Google Sheets.",
+  summary:"Uncollected garbage on the roadside is a common problem in towns like Darbhanga. I wanted to make reporting it simple, so I built a Telegram bot where anyone can send a photo of the garbage and share their live GPS location. Gemini Vision checks that the photo shows real street garbage, and a 2-minute timer makes sure the location is sent from the actual spot. After that, the street address is saved in Google Sheets.",
   walk:[
-   {t:"The main workflow and the 2-minute GPS check",src:"images/trash-1-n8n-workflow.jpg",x:"One n8n workflow runs the entire bot. It first checks whether an incoming Telegram message is text, a photo or a location. For a photo, Gemini Vision decides whether it shows real street garbage, and it also looks for Indian product wrappers so that random internet pictures get rejected. Valid photos are saved to Google Drive and logged in Sheets, and the bot asks for a live GPS pin. If the user takes more than 2 minutes to share it, the bot asks them to send it again. If it arrives in time, the Google Maps Geocoding API converts the coordinates into a street address and updates the sheet."},
-   {t:"Starting the bot and sending a test photo",src:"images/trash-2-start-photo.jpg",x:"Tapping /start brings up a welcome message in Hindi, asking for a clear photo of the garbage nearby. To test the flow, I sent a photo of roadside trash."},
-   {t:"The AI check and the location request",src:"images/trash-3-verify-location.jpg",x:"Within a few seconds, the AI confirms that the photo shows real garbage and asks the user to tap “Send Location” within 2 minutes."},
-   {t:"Turning the pin into a street address",src:"images/trash-4-confirmation.jpg",x:"As soon as the pin arrives inside the 2-minute window, the backend converts the coordinates into a street address, records the report in Google Sheets and sends a thank-you message."}],
-  road:"I am now preparing a sheet with the email IDs and X handles of municipal officers and rural Mukhiyas. City reports will be emailed to the municipal office automatically. If a spot is ignored for 7 days, the bot will post the photo and a screenshot of the email on X, tagging the officials, and it will post a thank-you update once the spot is cleaned.",
+   {t:"The main workflow and the 2-minute GPS check",src:"images/trash-1-n8n-workflow.jpg",x:"One n8n workflow runs the full bot. First, it checks if the Telegram message is text, a photo or a location. For a photo, Gemini Vision checks whether it shows real street garbage and looks for Indian product wrappers so random internet photos get rejected. Valid photos are saved to Google Drive and logged in Sheets, and the bot asks for a live GPS pin. If the user takes more than 2 minutes, the bot asks them to send it again. If it arrives within 2 minutes, the Google Maps Geocoding API converts the coordinates into a street address and updates the sheet."},
+   {t:"Starting the bot and sending a test photo",src:"images/trash-2-start-photo.jpg",x:"Sending /start opens a welcome message in Hindi asking for a clear photo of the garbage nearby. To test the bot, I sent a photo of roadside trash."},
+   {t:"The AI check and the location request",src:"images/trash-3-verify-location.jpg",x:"In a few seconds, the AI confirms that the photo shows real garbage and asks the user to tap Send Location within 2 minutes."},
+   {t:"Turning the pin into a street address",src:"images/trash-4-confirmation.jpg",x:"Once the location arrives within 2 minutes, the workflow turns the coordinates into a street address, saves the report in Google Sheets and sends a thank-you message."}],
+  road:"I am now building a sheet with the emails and X handles of municipal officers and village Mukhiyas. City reports will go to the municipal office by email automatically. If a spot is not cleaned for 7 days, the bot will post the photo and email screenshot on X tagging the officers, and post an update once it is cleaned.",
   stack:["n8n","Telegram Bot API","Gemini AI Vision","Google Maps Geocoding API","Google Drive","Google Sheets"]}
 ];
 
-const B_INTRO="Apart from my school syllabus, I read or listen to audiobooks whenever I find some free time. Mostly it is philosophy, history and the classics. Here are all the books I have finished so far:";
+const B_INTRO="Apart from my school syllabus, I read books or listen to audiobooks whenever I get free time. Most of them are on philosophy, history, psychology and classic literature. Here are the books and essays I have finished so far:";
 const BOOKS=[
  {title:"Why I Am an Atheist",author:"Bhagat Singh",category:"History & Philosophy",top:true},
  {title:"1984",author:"George Orwell",category:"Literature",top:true},
  {title:"Animal Farm",author:"George Orwell",category:"Literature",top:true},
- {title:"Man’s Search for Meaning",author:"Viktor E. Frankl",category:"Psychology & Philosophy",top:true},
- {title:"Can’t Hurt Me",author:"David Goggins",category:"Memoir",top:true},
+ {title:"Man's Search for Meaning",author:"Viktor E. Frankl",category:"Psychology & Philosophy",top:true},
+ {title:"Can't Hurt Me",author:"David Goggins",category:"Memoir",top:true},
  {title:"Castes in India and Annihilation of Caste",author:"Dr. B.R. Ambedkar",category:"Philosophy & Society"},
  {title:"Crime and Punishment",author:"Fyodor Dostoevsky",category:"Literature"},
  {title:"War and Peace",author:"Leo Tolstoy",category:"Literature"},
@@ -208,8 +208,8 @@ const AB={
  timeline:[
   ["Current school","Class 12 at +2 M.L. Academy, Laheriasarai, Darbhanga, Bihar."],
   ["Class 11","Scored **87.8%** (439 out of 500) at +2 M.L. Academy, Darbhanga."],
-  ["Class 10","Scored **87.4%** (437 out of 500) at Sri Baldev High School, Keotsa, Muzaffarpur, and ranked 3rd in my school."],
-  ["Where I am from","Ramauli, a village in Muzaffarpur. I moved to Darbhanga for Classes 11 and 12."]],
+  ["Class 10","Scored **87.4%** (437 out of 500) at Sri Baldev High School, Keotsa, Muzaffarpur, and stood 3rd in my school."],
+  ["Where I am from","Ramauli, a village in Muzaffarpur, Bihar. I moved to Darbhanga for Class 11 and 12."]],
  skills:["Data Analytics","n8n","Make.com","Prompt Engineering","API and Webhook","Telegram Bot","Python"]};
 
 
@@ -217,26 +217,26 @@ const AB={
 // Each topic has a quick-question chip, keywords to listen for and a pre-written answer.
 // A keyword that starts with "=" must match a whole word. Any other keyword matches the start of a word.
 const GREET="Hello, I am Sunil. Ask me how any of my projects work, or tap one of the questions below.";
-const FALL="Hmm, I do not have a ready answer for that one. Try asking about Nancy AI, the reel pipeline, Report Trash, my school, my books or the tools I use, or tap a question below.";
+const FALL="I do not have a saved answer for that question. Try asking about Nancy AI, the reel pipeline, Report Trash, my school, my books or the tools I use, or tap a question below.";
 const BOT=[
  {key:"nancy",chip:"How does Nancy AI work?",words:["nancy","dentist","dental","clinic","vapi","receptionist","soniox","elevenlabs","gumroad","trial","appointment","booking"],
-  a:"Nancy is an AI receptionist I built for dental clinics. An n8n workflow scrapes a clinic’s website and has Gemini write a short email with a demo number. When the dentist calls, Nancy answers through Vapi, collects the patient’s details and books a slot while the call is still on.\n\nA second workflow matches the clinic name she heard against my “Sent Mails” sheet. On a match, the dentist gets a booking email with a link to a 7-day trial for $30. If there is no match, Nancy asks for the name again."},
+  a:"Nancy is an AI receptionist I built for dental clinics. An n8n workflow scrapes a clinic's website and Gemini writes a short email with a demo phone number. When the dentist calls, Nancy answers through Vapi, takes the patient's details and books a slot on the call.\n\nA second workflow matches the clinic name she heard with my Sent Mails sheet. If it matches, the dentist gets a confirmation email with a link for a 7-day trial for $30. If it does not match, Nancy asks for the clinic name again."},
  {key:"reel",chip:"How does the reel pipeline work?",words:["reel","aliexpress","affiliate","capcut","pipeline","clip","instagram"],
-  a:"This pipeline turns AliExpress product videos into short reels. n8n collects the product links, Gemini filters out weak clips, and the good ones come to my Telegram for review. Once I trim a clip in CapCut and send it back, Gemini writes a script for its exact length, a voiceover is generated, and a server merges everything with background music.\n\nI add captions, and the finished reel goes to Google Drive with its affiliate link logged in Sheets."},
+  a:"This pipeline turns AliExpress product videos into short reels. n8n collects the product links, Gemini removes weak clips, and the good ones come to my Telegram for review. After I trim a clip in CapCut and send it back, Gemini writes a script for its exact length, a voiceover is generated, and a server merges everything with background music.\n\nI add captions, and the final reel is uploaded to Google Drive with its affiliate link saved in Sheets."},
  {key:"trash",chip:"How does Report Trash work?",words:["trash","garbage","waste","litter","gps","geocod","wrapper","street","municipal","officer","mukhiya","=x","twitter"],
-  a:"Report Trash is a Telegram bot for reporting garbage that nobody has collected. You send a photo, and Gemini Vision checks that it shows real street garbage, Indian wrappers included, so random internet photos get rejected. Then the bot asks for a live GPS pin within 2 minutes. If it arrives on time, the Google Maps Geocoding API turns it into a street address and the report is saved in Google Sheets.\n\nNext, I plan to email reports to municipal officers and post ignored spots on X after 7 days."},
+  a:"Report Trash is a Telegram bot for reporting uncollected street garbage. You send a photo, and Gemini Vision checks that it shows real street garbage and looks for Indian wrappers so random internet photos get rejected. Then the bot asks for a live GPS pin within 2 minutes. If it arrives on time, the Google Maps Geocoding API turns it into a street address and saves the report in Google Sheets.\n\nNext, I plan to email reports to municipal officers and post ignored spots on X after 7 days."},
  {key:"about",chip:"Tell me about your background",words:["background","academic","class","ramauli","muzaffarpur","darbhanga","village","student","yourself","education"],
-  a:"I am from Ramauli, a village in Muzaffarpur, and I live in Darbhanga for Classes 11 and 12. I am now in Class 12 at +2 M.L. Academy, where I scored 87.8% in Class 11. In Class 10, I scored 87.4% at Sri Baldev High School in Keotsa, which was 3rd in my school."},
+  a:"I am from Ramauli, a village in Muzaffarpur, Bihar, and I live in Darbhanga for Class 11 and 12. Right now I am in Class 12 at +2 M.L. Academy, where I scored 87.8% in Class 11. In Class 10, I scored 87.4% at Sri Baldev High School in Keotsa, and stood 3rd in my school."},
  {key:"books",chip:"Which books do you like?",words:["book","read","ambedkar","dostoevsky","tolstoy","odyssey","schopenhauer","bhagat","philosophy","literature","author","novel"],
-  a:"A few favourites: Ambedkar’s Castes in India and Annihilation of Caste, Crime and Punishment, War and Peace, The Odyssey, Schopenhauer’s The Suffering of the World and Bhagat Singh’s Why I Am an Atheist. The Odyssey kept me company through some quiet months of study in Darbhanga. The full list is on the Books page."},
+  a:"A few books I liked a lot: Ambedkar's Castes in India and Annihilation of Caste, Crime and Punishment, War and Peace, The Odyssey, Schopenhauer's The Suffering of the World and Bhagat Singh's Why I Am an Atheist. You can see the full list on the Books page."},
  {key:"stack",chip:"What tools do you use?",words:["stack","tool","skill","tech","python","javascript","language","code","coding","program","use"],
   a:"My main skills are Python, n8n, Make.com, API and webhook integrations, Telegram bots, prompt engineering and data analytics. Across my projects I have also used Vapi, ElevenLabs, Soniox, Gemini, GPT-4.1, Google Maps Geocoding, Google Sheets and Drive, and CapCut for editing."},
  {key:"next",chip:"",words:["next","future","upcoming","plan","roadmap","working on","building"],
-  a:"Two things are in progress. For the reel pipeline: scheduled daily Instagram uploads, and an n8n workflow that DMs my affiliate link to people who comment. For Report Trash: a sheet of municipal officers’ and Mukhiyas’ emails and X handles, so that reports can be emailed and ignored spots can be posted on X."},
+  a:"Two things are in progress. For the reel pipeline, I am adding scheduled daily Instagram uploads and an n8n workflow that sends my affiliate link in DM when someone comments. For Report Trash, I am building a sheet of municipal officers' and Mukhiyas' emails and X handles so reports can be emailed and ignored spots can be posted on X."},
  {key:"how",chip:"",words:["how are you","how r you","how do you do","hows it going","how is it going","how have you been","you good","kaise ho","kaisa hai","kya haal"],a:"I am doing well, thank you. How about you?"},
- {key:"thanks",chip:"",words:["=thanks","=thank","=thx","=thankyou","=thanku","=tysm","=dhanyavad","=shukriya"],a:"You are welcome! Ask me anything else about my projects or my background."},
+ {key:"thanks",chip:"",words:["=thanks","=thank","=thx","=thankyou","=thanku","=tysm","=dhanyavad","=shukriya"],a:"You are welcome! Feel free to ask anything else about my projects or background."},
  {key:"time",chip:"",words:["what time","current time","todays date","what date","what day","which day"],a:"I cannot check a clock, so I cannot tell you the time or the date."},
- {key:"bot",chip:"",words:["are you a bot","are you ai","are you real","are you human","chatbot","is this ai"],a:"This is a small chatbot on my site. It only knows the replies I wrote for it about my projects, my school and a few everyday things."}
+ {key:"bot",chip:"",words:["are you a bot","are you ai","are you real","are you human","chatbot","is this ai"],a:"This is a simple chatbot on my site. It only replies with the answers I wrote for it about my projects, school and a few basic questions."}
 ];
 
 /* ================= CHATBOT KNOWLEDGE: more questions and answers ================= */
@@ -244,36 +244,36 @@ const BOT=[
 // To add one, copy a line and change the words and the answer. Words that start with "=" must match a whole word.
 const MORE=[
  {key:"bye",words:["=bye","goodbye","see you","=cya","take care"],a:"Bye! Thanks for visiting my site."},
- {key:"name",words:["your name","who are you","whats your name","introduce yourself","about yourself"],a:"I’m Sunil Kumar Sharma, a Class 12 student from Bihar. I build automation projects with n8n, Python and AI."},
- {key:"private",words:["how old","your age","what age","birthday","date of birth","when were you born","=born","home address","your address"],a:"I keep personal details like my age, birthday and address off this site. I’m happy to talk about my projects, my school and my books."},
- {key:"contact",words:["contact","email","e mail","phone","whatsapp","reach you","linkedin","github","instagram","social media"],a:"I haven’t put contact details on this site. The best way to reach me is through whoever shared this link with you."},
- {key:"place",words:["where are you from","where do you live","where do you stay","hometown","your city","your village","which city","which state"],a:"I’m from Ramauli, a village in Muzaffarpur, Bihar. For Class 11 and 12 I live in Darbhanga."},
- {key:"school",words:["which school","your school","what class","which class","what do you study","your studies","currently studying"],a:"I’m in Class 12 at +2 M.L. Academy, Laheriasarai, Darbhanga."},
- {key:"marks",words:["marks","percentage","percent","score","result","grades","rank","board exam"],a:"In Class 11 I scored 87.8% (439 out of 500) at +2 M.L. Academy. In Class 10 I scored 87.4% (437 out of 500) at Sri Baldev High School in Keotsa, Muzaffarpur, which was 3rd in my school."},
- {key:"plans",words:["college","university","career","dream","ambition","after school","study abroad","=sat","what do you want to be"],a:"I haven’t put my plans for the future on this site, so I’d rather not guess here. What I can show you is what I’ve built so far."},
- {key:"hobby",words:["hobby","hobbies","free time","interests","for fun","what do you enjoy","what do you like to do"],a:"Apart from building automations, I spend my free time reading or listening to audiobooks on philosophy, history and classic literature. My books are on the Books page."},
+ {key:"name",words:["your name","who are you","whats your name","introduce yourself","about yourself"],a:"I am Sunil Kumar Sharma, a Class 12 student from Bihar. I build automation projects using n8n, Python and AI tools."},
+ {key:"private",words:["how old","your age","what age","birthday","date of birth","when were you born","=born","home address","your address"],a:"I keep personal details like my age, birthday and address off this site. You can ask me about my projects, school and books."},
+ {key:"contact",words:["contact","email","e mail","phone","whatsapp","reach you","linkedin","github","instagram","social media"],a:"I have not put contact details on this site. The best way to reach me is through whoever shared this link with you."},
+ {key:"place",words:["where are you from","where do you live","where do you stay","hometown","your city","your village","which city","which state"],a:"I am from Ramauli, a village in Muzaffarpur, Bihar. For Class 11 and 12 I live in Darbhanga."},
+ {key:"school",words:["which school","your school","what class","which class","what do you study","your studies","currently studying"],a:"I am in Class 12 at +2 M.L. Academy, Laheriasarai, Darbhanga."},
+ {key:"marks",words:["marks","percentage","percent","score","result","grades","rank","board exam"],a:"In Class 11 I scored 87.8% (439 out of 500) at +2 M.L. Academy. In Class 10 I scored 87.4% (437 out of 500) at Sri Baldev High School in Keotsa, Muzaffarpur, and stood 3rd in my school."},
+ {key:"plans",words:["college","university","career","dream","ambition","after school","study abroad","=sat","what do you want to be"],a:"I have not written my future plans on this site. You can check the projects page to see what I have built so far."},
+ {key:"hobby",words:["hobby","hobbies","free time","interests","for fun","what do you enjoy","what do you like to do"],a:"Apart from building automations, I spend my free time reading books or listening to audiobooks on philosophy, history and classic literature. The list is on the Books page."},
  {key:"audio",words:["audiobook","audio book","listen to"],a:"Yes, I listen to audiobooks too, mostly on philosophy, history and classic literature."},
- {key:"projects",words:["project","what have you built","what do you build","what do you make","what did you make","your work","portfolio"],a:"I have three projects. Nancy AI is an AI receptionist for dental clinics. The reel pipeline turns AliExpress product videos into short reels. Report Trash is a Telegram bot for reporting garbage in the street. Tap a question below for the details of any of them."},
- {key:"best",words:["best project","favorite project","favourite project","most proud","proudest","most interesting","biggest project","hardest project","most difficult"],a:"I don’t have one favorite. Nancy AI is the biggest because it connects a phone call, emails and payments in one flow. Report Trash is the one built for people in my area."},
- {key:"why",words:["why did you build","why did you make","why build","why make","motivation","what inspired","idea behind","reason for"],a:"Most of my projects started as experiments to see how software handles real tasks. Clinics often miss patient calls when the front desk is busy, so I built Nancy. Uncollected roadside garbage is a common problem in towns like Darbhanga, so I built Report Trash."},
- {key:"free",words:["free","cost","expensive","budget"],a:"I built Nancy completely for free with n8n, Vapi, OpenAI GPT-4.1, ElevenLabs and Google Sheets. The trial I offer dentists costs $30."},
- {key:"real",words:["real clinic","customer","any clients","actual clinic","real world use","anyone using","how many clinics","how many users","revenue","sales"],a:"Not yet. Nancy is still an early version and I haven’t set her up for a real clinic so far."},
- {key:"match",words:["clinic name","name match","doesnt match","wrong name","mishear","misspell"],a:"My second workflow matches the clinic name the caller said against the “Sent Mails” Google Sheet. If it matches, the confirmation email goes out. If it doesn’t, Nancy asks the caller to repeat the clinic name."},
- {key:"price",words:["$30","30 dollar","trial","how much","gumroad","pay","price","pricing"],a:"After the test call, the dentist gets an email with a button to start a 7-day trial for $30 on Gumroad. Once they pay, a welcome PDF guide arrives with a link to the setup form, and I will make their system live within 24 hours."},
- {key:"review",words:["review","approve","reject","manual","capcut","trim","caption"],a:"I review each video myself on Telegram. If I don’t like it, I reply to reject it and the workflow moves to the next one. If I like it, I trim it in CapCut and send it back. After the merge I add captions in CapCut and send the final video."},
- {key:"voice",words:["voiceover","voice over","script","tts","text to speech","timing","background music","merge"],a:"The workflow reads the exact length of the video and Gemini writes a script that fits that length. Then a voiceover is generated and a server merges it with the video and the background music."},
- {key:"affiliate",words:["affiliate","commission","earn money","make money","income"],a:"An affiliate link is a special product link, and the person who shares it can earn a commission when someone buys through it. My reel pipeline saves the affiliate link next to each finished reel in Google Sheets."},
+ {key:"projects",words:["project","what have you built","what do you build","what do you make","what did you make","your work","portfolio"],a:"I have three projects here. Nancy AI is an AI receptionist for dental clinics. The reel pipeline turns AliExpress product videos into short reels. Report Trash is a Telegram bot for reporting street garbage. Tap a question below to see how any of them work."},
+ {key:"best",words:["best project","favorite project","favourite project","most proud","proudest","most interesting","biggest project","hardest project","most difficult"],a:"I do not have just one favorite. Nancy AI is the biggest because it connects phone calls, emails and payments in one system. Report Trash is the one I built for a real problem in my area."},
+ {key:"why",words:["why did you build","why did you make","why build","why make","motivation","what inspired","idea behind","reason for"],a:"I started these projects to see if software could handle real tasks on its own. Clinics often miss calls when the front desk is busy, so I built Nancy. Uncollected roadside garbage is common in towns like Darbhanga, so I built Report Trash."},
+ {key:"free",words:["free","cost","expensive","budget"],a:"I built Nancy completely for free using n8n, Vapi, OpenAI GPT-4.1, ElevenLabs and Google Sheets. The 7-day trial I set up for dentists costs $30."},
+ {key:"real",words:["real clinic","customer","any clients","actual clinic","real world use","anyone using","how many clinics","how many users","revenue","sales"],a:"Not yet. Nancy is still an early prototype and I have not set it up for a real clinic yet."},
+ {key:"match",words:["clinic name","name match","doesnt match","wrong name","mishear","misspell"],a:"My second workflow matches the clinic name the caller said with the Sent Mails Google Sheet. If it matches, the confirmation email goes out. If it does not match, Nancy asks the caller to repeat the clinic name."},
+ {key:"price",words:["$30","30 dollar","trial","how much","gumroad","pay","price","pricing"],a:"After the test call, the dentist gets an email with a button to start a 7-day trial for $30 on Gumroad. After payment, they get a welcome PDF guide with a setup form link, and I set up their system within 24 hours."},
+ {key:"review",words:["review","approve","reject","manual","capcut","trim","caption"],a:"I review each video myself on Telegram. If I do not like it, I reject it and the workflow moves to the next clip. If I like it, I trim it in CapCut and send it back. After the server merges the audio and video, I add captions in CapCut and send the final reel."},
+ {key:"voice",words:["voiceover","voice over","script","tts","text to speech","timing","background music","merge"],a:"The workflow checks the exact length of the video and Gemini writes a script that fits that length. Then it generates a voiceover and a server merges it with the video and background music."},
+ {key:"affiliate",words:["affiliate","commission","earn money","make money","income"],a:"An affiliate link is a product link where you earn a commission if someone buys through it. My reel pipeline saves the affiliate link next to each finished reel in Google Sheets."},
  {key:"fake",words:["fake photo","random photo","internet photo","verify photo","wrapper","how do you check","trash photo","real garbage"],a:"Gemini Vision checks that the photo shows real street garbage and looks for Indian product wrappers, so random internet photos get rejected."},
- {key:"gps2",words:["2 minute","two minute","2 min","timer","live location","time limit","security rule"],a:"After the photo is verified, the bot asks for the location and the user has to send it within 2 minutes. If it takes longer, the bot asks them to send it again. That is how I make sure the pin is sent live from the spot."},
- {key:"hindi",words:["hindi","language","which language"],a:"The Report Trash bot welcomes people in Hindi and asks them for a clear photo of the garbage nearby."},
- {key:"n8n",words:["what is n8n","about n8n","n8n mean"],a:"n8n is a tool where you connect apps and services with visual nodes to build automations. I use it to read Google Sheets, send emails, talk to Telegram and call APIs."},
- {key:"webhook",words:["webhook","what is an api","what is api"],a:"A webhook is a URL that waits for another service to send it data. In Nancy, Vapi sends the call details to my n8n webhook while the call is still going."},
- {key:"vapi",words:["what is vapi","about vapi"],a:"Vapi is a service for building AI voice agents that can talk on phone calls. Nancy runs on it, together with Soniox, GPT-4.1 and ElevenLabs."},
- {key:"geo",words:["reverse geocoding","what is geocoding","what is gps","coordinates"],a:"Reverse geocoding turns GPS coordinates into a street address. Report Trash uses the Google Maps Geocoding API for that."},
- {key:"ai",words:["chatgpt","claude","copilot","ai tools","use ai","prompt","which ai","which model"],a:"Yes, my projects use AI models. Gemini checks the photos and videos and writes the scripts, and OpenAI GPT-4.1 runs Nancy’s conversation. Prompt engineering is one of my skills, and I use it with Claude, OpenAI and Gemini."},
- {key:"help",words:["help","what can you do","what can i ask","what should i ask","options"],a:"You can ask me about Nancy AI, the reel pipeline, Report Trash, my background, my books or the tools I use. The questions below are a good place to start."},
+ {key:"gps2",words:["2 minute","two minute","2 min","timer","live location","time limit","security rule"],a:"After the photo is verified, the bot asks for the location and the user has to send it within 2 minutes. If they take longer, the bot asks them to send it again. That makes sure the pin is sent live from the spot."},
+ {key:"hindi",words:["hindi","language","which language"],a:"The Report Trash bot welcomes users in Hindi and asks them for a clear photo of the garbage nearby."},
+ {key:"n8n",words:["what is n8n","about n8n","n8n mean"],a:"n8n is a workflow tool where you connect different apps and APIs using nodes to build automations. I use it to read Google Sheets, send emails, connect with Telegram and call APIs."},
+ {key:"webhook",words:["webhook","what is an api","what is api"],a:"A webhook is a URL that waits for another service to send data to it. In Nancy, Vapi sends the call details to my n8n webhook while the call is still running."},
+ {key:"vapi",words:["what is vapi","about vapi"],a:"Vapi is a platform for building AI voice agents that can talk on phone calls. Nancy runs on it along with Soniox, GPT-4.1 and ElevenLabs."},
+ {key:"geo",words:["reverse geocoding","what is geocoding","what is gps","coordinates"],a:"Reverse geocoding turns GPS coordinates into a street address. Report Trash uses the Google Maps Geocoding API for this."},
+ {key:"ai",words:["chatgpt","claude","copilot","ai tools","use ai","prompt","which ai","which model"],a:"Yes, my projects use AI models. Gemini checks photos and videos and writes scripts, and OpenAI GPT-4.1 handles Nancy's calls. Prompt engineering is one of my skills, and I work with Claude, OpenAI and Gemini."},
+ {key:"help",words:["help","what can you do","what can i ask","what should i ask","options"],a:"You can ask me about Nancy AI, the reel pipeline, Report Trash, my background, my books or the tools I use. The quick questions below are a good place to start."},
  {key:"joke",words:["joke","funny","make me laugh"],a:"Why do programmers prefer dark mode? Because light attracts bugs."},
- {key:"learn",words:["what did you learn","learned","challenge","difficult part","hardest part","problem you faced"],a:"I don’t have that written down for this chatbot yet, so I won’t make something up. Ask me how any project works and I can explain it."}
+ {key:"learn",words:["what did you learn","learned","challenge","difficult part","hardest part","problem you faced"],a:"The hardest part was getting different tools to work together properly for free. For example, matching misspelled clinic names from speech to text in Nancy, or stopping fake internet photos in Report Trash with a 2-minute live GPS check. Whenever one step did not work for free, I had to look for another way."}
 ];
 BOT.push(...MORE);
 /* ================= 100 EVERYDAY QUESTIONS ================= */
@@ -281,104 +281,104 @@ BOT.push(...MORE);
 const CASUAL=[
 ["=hi|=hii|=hiii|=hiiii|=hello|=hellow|=hlo|=hloo|=helo|=hey|=heyy|=hy|=hola|=yo|=hallo","Hello! I am Sunil. Ask me about my projects, my school or my books."],
 ["=namaste|=namaskar|=pranam|=pranaam|=jai","Namaste! Welcome to my site. What would you like to know?"],
-["good morning|=gm|=morning|=suprabhat","Good morning! I hope your day is off to a good start. What would you like to know?"],
+["good morning|=gm|=morning|=suprabhat","Good morning! What would you like to know?"],
 ["good afternoon|=afternoon","Good afternoon! Ask me anything about my projects."],
 ["good evening|=evening","Good evening! Feel free to look around."],
-["good night|=gn|=night|shubh ratri","Good night! Thanks for stopping by."],
-["whats up|=sup|=wassup|=wazzup|kya chal|kya scene","Not much, just waiting for questions about my projects. What about you?"],
-["what are you doing|what r u doing|=wyd|kya kar rahe|kya kr rhe","I am a chatbot, so mostly waiting for your next question. Ask away!"],
+["good night|=gn|=night|shubh ratri","Good night! Thanks for visiting."],
+["whats up|=sup|=wassup|=wazzup|kya chal|kya scene","Not much, just here to answer questions about my projects. What about you?"],
+["what are you doing|what r u doing|=wyd|kya kar rahe|kya kr rhe","I am a chatbot, so mostly waiting for your next question."],
 ["are you there|is anyone|is anybody|=anyone|=anybody","Yes, I am here. What would you like to know?"],
 ["nice to meet|pleased to meet|good to meet","Nice to meet you too!"],
-["=ok|=okay|=okk|=k|=kk|=alright|=acha|=accha|=theek|=hmm ok","Okay! Let me know if you would like to know anything else."],
+["=ok|=okay|=okk|=k|=kk|=alright|=acha|=accha|=theek|=hmm ok","Okay! Let me know if you want to ask anything else."],
 ["=hmm|=hmmm|=umm|=um|=uh","Take your time. Whenever you are ready, tap one of the questions below or type your own."],
 ["=cool|=nice|=great|=awesome|=amazing|=wow|=superb|=wonderful|=excellent|=perfect","Thank you! I am glad you liked it."],
-["well done|good job|great job|nice work|nicely done|=congrats|congratulations|=bravo|=shabash","Thank you, that really means a lot!"],
-["love it|love this|like your site|like your website|like this site|nice site|nice website|good website|great website|looks good|looks great|=beautiful","That is kind of you. Thank you!"],
-["=lol|=lmao|=haha|=hahaha|=hehe|=rofl","Ha ha! Glad I could get a smile out of you."],
-["=sorry|=sry|my bad|=oops|=maaf","No worries at all. Go ahead."],
-["=please|=pls|=plz","Of course. What do you need?"],
+["well done|good job|great job|nice work|nicely done|=congrats|congratulations|=bravo|=shabash","Thank you, that means a lot!"],
+["love it|love this|like your site|like your website|like this site|nice site|nice website|good website|great website|looks good|looks great|=beautiful","Thank you, I am glad you liked the site!"],
+["=lol|=lmao|=haha|=hahaha|=hehe|=rofl","Haha, glad you liked it."],
+["=sorry|=sry|my bad|=oops|=maaf","No problem at all. Go ahead."],
+["=please|=pls|=plz","Sure. What do you want to know?"],
 ["=yes|=yeah|=yep|=yup|=haan|=ha|=han|=haa|=sure|of course|=definitely","Great! What would you like to know?"],
 ["=no|=nope|=nah|=nahi|=nai","That is fine. Let me know if you change your mind."],
-["=maybe|=idk|=dunno|i dont know|not sure|pata nahi","No problem. The questions below are a good place to start."],
-["=boring|=useless|=bad|=worst|=stupid|=dumb","Sorry to hear that. Try one of the questions below and tell me if it helps."],
+["=maybe|=idk|=dunno|i dont know|not sure|pata nahi","No problem. You can tap one of the questions below to start."],
+["=boring|=useless|=bad|=worst|=stupid|=dumb","Sorry to hear that. Try one of the questions below and see if it helps."],
 ["dont understand|didnt understand|=huh|=confused|samajh nahi|kya matlab","Sorry for the confusion. Try asking about Nancy AI, the reel pipeline, Report Trash, my school or my books."],
 ["say again|=repeat|once more|=phir se","Sure. Tap one of the questions below and I will show that answer again."],
-["can we talk|lets talk|lets chat|talk to me|chat with me","Of course! Ask me whatever you like about my work."],
-["are you busy|are you free|are you available|do you have time","Not at all. I am a chatbot, so I always have time."],
+["can we talk|lets talk|lets chat|talk to me|chat with me","Sure! Ask me whatever you want about my work."],
+["are you busy|are you free|are you available|do you have time","Not at all. I am a chatbot, so I am always free."],
 ["hold on|one minute|one sec|give me a minute|=ruko","Sure, take your time."],
 ["who made you|who created you|who built you|who programmed you|who developed you|who made this","I built this chatbot myself and wrote every answer in advance."],
-["how do you work|how does this chatbot work|how does this work|how are you made|how were you made|how did you make this bot","I am simple keyword matching written in JavaScript. When your question contains words I recognise, I show the answer I wrote for them. There is no outside AI service behind me."],
-["are you chatgpt|are you gpt|are you claude|are you gemini|are you alexa|are you siri","No, I am none of those. I am a small keyword-based chatbot built into this page."],
-["do you sleep|do you eat|do you get tired|do you have feelings|are you alive","I am only a script on a web page, so no sleeping, eating or tiredness for me."],
-["can you talk|can you speak|your voice|voice call|can i call","I only reply in text. The voice agent is Nancy, in the first project."],
-["do you remember me|remember me|do you know me","I do not remember anything between visits. Every time you open the chat, we start afresh."],
-["can you speak hindi|hindi me bolo|hindi mein|speak hindi|reply in hindi","My replies are in English. You can type in Hinglish, but I only recognise English keywords, so project names work best."],
-["help with n8n|teach me|mentor me|guide me|how to learn n8n|help me build","I am still learning myself, so I cannot promise mentorship. The step-by-step walkthroughs on my projects page are the best place to see how I build things."],
-["hire you|can i hire|freelance|work for me|collaborate|work together|=internship","I have not listed any work offers on this site. If you would like to collaborate, please reach me through whoever shared this link with you."],
+["how do you work|how does this chatbot work|how does this work|how are you made|how were you made|how did you make this bot","This chatbot uses simple keyword matching in JavaScript. When your question has words it recognizes, it shows the answer I wrote for them. There is no outside AI service behind it."],
+["are you chatgpt|are you gpt|are you claude|are you gemini|are you alexa|are you siri","No, I am none of those. This is just a simple keyword-based chatbot built into the page."],
+["do you sleep|do you eat|do you get tired|do you have feelings|are you alive","I am just a script on a web page, so no sleeping, eating or getting tired."],
+["can you talk|can you speak|your voice|voice call|can i call","I only reply in text here. The voice agent is Nancy, in the first project."],
+["do you remember me|remember me|do you know me","I do not remember anything between visits. Every time you open the chat, it starts fresh."],
+["can you speak hindi|hindi me bolo|hindi mein|speak hindi|reply in hindi","Most of my replies are in English, and some main questions also have Hindi replies. You can type in Hinglish too, and project names work best."],
+["help with n8n|teach me|mentor me|guide me|how to learn n8n|help me build","I am still learning myself, so I cannot promise mentorship. The step-by-step screenshots on my projects page are the best place to see how I built these workflows."],
+["hire you|can i hire|freelance|work for me|collaborate|work together|=internship","I have not listed work offers on this site. If you want to collaborate, please reach me through whoever shared this link with you."],
 ["source code|see the code|view source|code of this site","This whole website is a single HTML file, so View Source in your browser shows all of it. The n8n workflows are shown through screenshots."],
 ["=resume|=cv|=biodata","I have not put a resume on this site. My school record is on the About page and my work is on the projects page."],
-["=cookies|=tracking|=privacy|do you track|is it safe|is this safe","This site uses no trackers or cookies, and the chat runs only in your browser. Whatever you type here is not sent anywhere."],
-["favourite colour|favorite colour|favourite color|favorite color","I have not written that one down, but this site is built in warm browns and creams, so perhaps that says something."],
-["favourite food|favorite food|what do you eat|best food","Food is not on my site, so I will stay quiet on that one. Books and automation are what I can talk about."],
-["favourite movie|favorite movie|favourite film|favorite film|favourite actor|favourite show|web series","I have not put movies on this site. My books are on the Books page, though, if you want recommendations."],
-["favourite subject|favorite subject|best subject|which subject|your stream|your subjects","I have not written my subjects on this site. My marks are on the About page."],
-["favourite book|favorite book|best book|recommend a book|book recommendation|suggest a book","I have marked five as my top picks: Why I Am an Atheist, 1984, Animal Farm, Man’s Search for Meaning and Can’t Hurt Me. You will find them at the top of the Books page."],
-["favourite author|favorite author|favourite writer|favourite philosopher|best author","Schopenhauer and Dostoevsky each have several books on my list, so they are probably the writers I return to most."],
-["favourite game|favorite game|play games|=gaming|=pubg|=bgmi|=minecraft","Games are not on this site, so I cannot say much. I can tell you about the three things I built, though."],
-["=cricket|=ipl|=virat|=dhoni|=kohli|=rohit|=football|=sports|=kabaddi","Sports are not my department on this site. My projects and books are, if you want to start there."],
-["favourite song|favorite song|=music|=singer|=songs|=gaana","I have not put music on this site, so I will skip this one. I do listen to audiobooks, though."],
-["=crush|=girlfriend|=boyfriend|=gf|=bf|relationship|=single|=married","That is a bit personal, so I will keep it off this site. Let us stick to projects and books."],
-["=religion|=god|=politics|=modi|=election|=bjp|=congress","I would rather not debate those in a pre-written chat. The Books page lists what I have read on related ideas, if you are curious."],
-["=legit|=scam|=genuine|is nancy real|is this real|trust you","Fair question. Nancy is an early prototype and no real clinic uses her yet. Every screenshot here comes from the actual workflows, and I have explained how each one runs."],
+["=cookies|=tracking|=privacy|do you track|is it safe|is this safe","This site uses no trackers or cookies, and the chat runs only inside your browser. Nothing you type here is sent anywhere."],
+["favourite colour|favorite colour|favourite color|favorite color","I have not written that down, though I kept the site in simple warm colors."],
+["favourite food|favorite food|what do you eat|best food","I have not put food on this site. You can ask me about my projects or books instead."],
+["favourite movie|favorite movie|favourite film|favorite film|favourite actor|favourite show|web series","I have not put movies on this site. You can check the Books page if you want reading ideas."],
+["favourite subject|favorite subject|best subject|which subject|your stream|your subjects","I have not listed my subjects on this site, only my marks on the About page."],
+["favourite book|favorite book|best book|recommend a book|book recommendation|suggest a book","Five books I really liked are Why I Am an Atheist, 1984, Animal Farm, Man's Search for Meaning and Can't Hurt Me. You can find them at the top of the Books page."],
+["favourite author|favorite author|favourite writer|favourite philosopher|best author","Schopenhauer and Dostoevsky both have several books on my list, so I keep going back to them the most."],
+["favourite game|favorite game|play games|=gaming|=pubg|=bgmi|=minecraft","I have not put games on this site. I can tell you about the three projects I built instead."],
+["=cricket|=ipl|=virat|=dhoni|=kohli|=rohit|=football|=sports|=kabaddi","I have not put sports on this site. You can ask about my projects and books instead."],
+["favourite song|favorite song|=music|=singer|=songs|=gaana","I have not put music on this site, though I do listen to audiobooks."],
+["=crush|=girlfriend|=boyfriend|=gf|=bf|relationship|=single|=married","I keep personal topics off this site. You can ask me about my projects and books instead."],
+["=religion|=god|=politics|=modi|=election|=bjp|=congress","I do not discuss those topics in this chat. You can check the Books page to see what I have read."],
+["=legit|=scam|=genuine|is nancy real|is this real|trust you","Nancy is still an early prototype and no real clinic uses it yet. Every screenshot here is from my actual workflows, and I have explained how each step works."],
 ["=weather|=temperature|=rain|=barish","I cannot check the weather from here. Your phone will do a better job."],
-["=news|=latest|=headlines","I do not have live news. Any news site will serve you better than I can."],
-["=calculate|=calculator|=math|=maths","I am not built for calculations, but your phone’s calculator is."],
-["=translate|=translation","I cannot translate, I am afraid. A translation app will do that better."],
-["tell me a story|=story|=kahani","I do not have a story ready, but the project walkthroughs read a bit like one, step by step."],
-["=riddle|=puzzle|=trivia|fun fact","Here is one: Nancy’s confirmation email says “Another Appointment Booked” even for a test call. That is deliberate, to catch the dentist’s eye."],
-["inspire me|=quote|=advice|study tips|how to study|how to focus","Pick one small, real problem and try to solve it with whatever tools you have. That is how each of my projects began."],
-["learn coding|how did you learn|how to start coding|how did you start|where to learn","I do not have a roadmap written down here. Start with the walkthroughs on my projects page, then try rebuilding a small piece yourself."],
+["=news|=latest|=headlines","I do not have live news here."],
+["=calculate|=calculator|=math|=maths","I am not built for calculations, so your phone calculator is better for that."],
+["=translate|=translation","I cannot translate text. A translation app will work better."],
+["tell me a story|=story|=kahani","I do not have a story saved here, but you can read how I built each project step by step."],
+["=riddle|=puzzle|=trivia|fun fact","Here is an interesting part of Report Trash: to stop people from sending fake garbage photos from the internet, the bot asks Gemini Vision to check for Indian product wrappers and gives only 2 minutes to share a live GPS pin."],
+["inspire me|=quote|=advice|study tips|how to study|how to focus","Pick one real problem and try to solve it with whatever tools you have. That is how I started each of my projects."],
+["learn coding|how did you learn|how to start coding|how did you start|where to learn","I do not have a full guide written here. You can look at the workflow steps on my projects page and try building a small part yourself."],
 ["=exam|=boards|=jee|=neet|=cuet|preparation","I have not written about exams on this site. My school marks are on the About page."],
-["=bihar|=patna|=india|=indian","Yes, I am from Bihar. Ramauli, in Muzaffarpur, is my village, and I live in Darbhanga for school."],
-["=tired|=sad|=stressed|=stress|=depressed|=lonely","Sorry to hear that. I am only a small chatbot, but a short walk and a chat with someone you trust usually help. If it feels heavy, please talk to a friend or a family member."],
-["=bored","Try the Screenshots page, which shows how each project runs step by step. Or ask me for a joke."],
-["i am good|im good|i am fine|im fine|doing well|doing good|=mast|=badhiya|=badiya|feeling good|=happy","Glad to hear it! What would you like to know?"],
-["=byee|=byeee|=tata|=ttyl|=gtg|=alvida|good bye|bye bye|see ya|=later","Bye! Thanks for stopping by, and do come back."],
-["=welcome|no problem|=np|no worries","Thank you! Anything else you would like to know?"],
-["what do you do|what are you|what is your work|your profession","I am a Class 12 student from Bihar who builds workflow automations with n8n, Python and AI APIs."],
-["when did you start|since when|how long have you been","I do not have a timeline written down for that. The projects page shows what I have built so far."],
-["what is automation|what is a workflow|automation meaning|what does automation mean","Automation means letting software repeat a task so that a person does not have to. A workflow is simply the chain of steps it follows."],
-["ai agent|=agent|voice agent","An AI agent is a program that uses a language model to decide what to do next, such as answering a call and booking a slot. Nancy is a voice agent built that way."],
-["what is a bot|what is telegram bot|telegram bot meaning|bot meaning","A Telegram bot is an automated account that replies to messages. Report Trash is one: it receives your photo and location, then logs them."],
-["what is gemini|about gemini","Gemini is Google’s AI model. In my projects it reads web pages, judges photos and videos, and writes scripts and emails."],
-["what is google sheets|why google sheets|why sheets|what is the sheet|sent mails","In these projects, Google Sheets works as a simple database: a list of clinics, keywords, video links or reports that the workflows read from and write to. The “Sent Mails” sheet is Nancy’s record of every clinic that was emailed."],
-["what is elevenlabs|about elevenlabs","ElevenLabs makes realistic AI voices. Nancy speaks with its voice called Sarah."],
+["=bihar|=patna|=india|=indian","Yes, I am from Bihar. Ramauli in Muzaffarpur is my village, and I live in Darbhanga for school."],
+["=tired|=sad|=stressed|=stress|=depressed|=lonely","Sorry to hear that. I am just a simple chatbot, so if things feel heavy, please take a break and talk to a friend or family member."],
+["=bored","You can check the Screenshots page to see how each project runs step by step, or ask me for a joke."],
+["i am good|im good|i am fine|im fine|doing well|doing good|=mast|=badhiya|=badiya|feeling good|=happy","Good to hear that! What would you like to know?"],
+["=byee|=byeee|=tata|=ttyl|=gtg|=alvida|good bye|bye bye|see ya|=later","Bye! Thanks for visiting my site."],
+["=welcome|no problem|=np|no worries","Thank you! Let me know if you want to ask anything else."],
+["what do you do|what are you|what is your work|your profession","I am a Class 12 student from Bihar who builds automation workflows with n8n, Python and AI APIs."],
+["when did you start|since when|how long have you been","I have not added a timeline for that here. The projects page shows what I have built so far."],
+["what is automation|what is a workflow|automation meaning|what does automation mean","Automation means letting software repeat a task so a person does not have to do it manually. A workflow is just the chain of steps it follows."],
+["ai agent|=agent|voice agent","An AI agent is a program that uses a language model to decide what to do next, like answering a phone call and booking a slot. Nancy is a voice agent built like that."],
+["what is a bot|what is telegram bot|telegram bot meaning|bot meaning","A Telegram bot is an automated account that replies to messages. Report Trash is one: it takes your photo and location, then logs them."],
+["what is gemini|about gemini","Gemini is Google's AI model. In my projects it reads web pages, checks photos and videos, and writes scripts and emails."],
+["what is google sheets|why google sheets|why sheets|what is the sheet|sent mails","In my projects, Google Sheets works as a simple database to store clinic lists, keywords, video links or garbage reports. The Sent Mails sheet is Nancy's record of every clinic that got an email."],
+["what is elevenlabs|about elevenlabs","ElevenLabs creates realistic AI voices. Nancy uses its voice named Sarah."],
 ["what is openai|about openai|what is gpt","OpenAI makes the GPT models. Nancy uses GPT-4.1 to decide what to say during a call."],
-["what is soniox|what is stt|speech to text","Soniox converts speech to text. It listens to the caller so that Nancy’s brain can read what was said."],
-["what is gumroad","Gumroad is a platform for selling digital products. In Nancy’s flow, it takes the $30 payment for the 7-day trial."],
+["what is soniox|what is stt|speech to text","Soniox converts speech to text. It listens to the caller so Nancy can understand what was said."],
+["what is gumroad","Gumroad is a platform for selling digital products. In Nancy's flow, it handles the $30 payment for the 7-day trial."],
 ["what is capcut","CapCut is a video editor. I use it to trim clips and add captions to the reels."],
-["chrome automation|browser automation|=scraping|=scrape","Chrome automation means a script controls a real browser, opening pages and scrolling for you. My reel pipeline uses it to collect AliExpress links. Scraping is the same idea, applied to reading a page’s text."],
-["api key|what is an api","An API lets one program use another service. An API key is the secret password that allows it, so I keep mine private."],
-["what is mukhiya|who is mukhiya|=mukhiya?","A Mukhiya is the elected head of a gram panchayat, the village council. That is why Report Trash’s next step includes them: rural reports need someone to be addressed to."],
-["what is municipal|municipal corporation|nagar nigam|municipal office","A municipal office looks after civic services such as waste collection in towns and cities. Report Trash will email its reports there."],
-["can i try nancy|try nancy|demo number|call nancy|test nancy|nancy demo","The demo number goes only in my outreach emails to clinics, so it is not on this page. The screenshots show a full test call from start to finish."],
-["try report trash|use your bot|bot link|telegram link|can i use report trash","I have not put the bot’s link on this site. The screenshots show the full flow, from /start to the thank-you message."],
-["is nancy live|is nancy working|working prototype|=prototype|=status","Nancy and Report Trash are working prototypes, and the reel pipeline is an active pipeline. The label on each project card says which is which."],
-["how long did it take|how much time did|time did it take","I do not have that written down, so I will not guess. The walkthroughs show what each part involves."],
-["did you use ai|did ai help|vibe coding|did you code yourself|did you write the code","Yes, I use AI tools while building. Prompt engineering is one of my skills, alongside Python, n8n and Make.com."],
+["chrome automation|browser automation|=scraping|=scrape","Chrome automation means a script controls a browser, opening pages and scrolling automatically. My reel pipeline uses it to collect AliExpress links. Scraping is reading text or links from a web page automatically."],
+["api key|what is an api","An API lets one program connect to another service. An API key is the private password that allows access, so I keep mine hidden."],
+["what is mukhiya|who is mukhiya|=mukhiya?","A Mukhiya is the elected head of a gram panchayat, or village council. That is why Report Trash's next step includes them for rural reports."],
+["what is municipal|municipal corporation|nagar nigam|municipal office","A municipal office handles public services like garbage collection in towns and cities. Report Trash will email city reports there."],
+["can i try nancy|try nancy|demo number|call nancy|test nancy|nancy demo","The demo number only goes in my emails to clinics, so it is not listed here. The screenshots show a full test call from start to finish."],
+["try report trash|use your bot|bot link|telegram link|can i use report trash","I have not put the bot link on this site. The screenshots show the full flow, from /start to the thank-you message."],
+["is nancy live|is nancy working|working prototype|=prototype|=status","Nancy and Report Trash are working prototypes, and the reel pipeline is an active pipeline. Each project card shows its status at the top."],
+["how long did it take|how much time did|time did it take","I have not written exact timings here, so I will not guess. The step-by-step screenshots show what each part involves."],
+["did you use ai|did ai help|vibe coding|did you code yourself|did you write the code","Yes, I use AI tools while building. Prompt engineering is one of my skills, along with Python, n8n and Make.com."],
 ["are you a student|which grade|class 12|=12th|=twelfth|class twelve","Yes, I am in Class 12 at +2 M.L. Academy in Darbhanga."],
-["how many books|books have you read|how many have you read|number of books","My list has "+BOOKS.length+" books so far, and it keeps growing."],
-["do you like philosophy|why philosophy|why do you read philosophy","Philosophy pushes me to question why things are the way they are, whether in society, in ethics or in my own thinking. My Books page shows what I have read so far."],
-["where to start reading|beginner book|first book|which book first","Try Animal Farm. It is short, easy to read, and one of my top picks."],
-["dark mode|light mode|=theme","The site follows your device’s setting. Switch your phone or laptop to dark mode and the page will follow."],
-["work on mobile|mobile friendly|on my phone|=responsive","Yes, the site is designed to work on phones as well as laptops."],
-["=bug|=error|not working|not loading|=broken","Sorry about that. Try refreshing the page. If an image still refuses to load, please tell whoever shared the link with you."],
-["zoom image|=zoom|=enlarge|click image","Yes, click any screenshot and it opens in a larger view. Press Close or Escape to return."],
-["=screenshot|=screenshots|=images|=pictures","All of them are collected on the Screenshots page in the menu at the top, and each project also shows its own steps with images."],
-["how do i navigate|=menu|=navigation|=sitemap|which pages","The menu at the top has four pages: My projects, Screenshots, Books and About me."],
-["=feedback|=suggestion|suggest improvements|=improve","Thank you. Feedback is welcome, but this chatbot cannot pass it on. Please tell whoever shared this link with you."],
-["are you a robot|are you a machine|are you a person|are you human or bot","I am a chatbot, not a person. I only speak in the words Sunil wrote for me."],
-["=sir|=madam|=bro|=bhai|=dost|=yaar|=bhaiya","Hello! You can simply call me Sunil. How can I help?"]
+["how many books|books have you read|how many have you read|number of books","My list has "+BOOKS.length+" books and essays so far, and I keep adding to it."],
+["do you like philosophy|why philosophy|why do you read philosophy","Philosophy makes me question why things work the way they do, in society, ethics and my own thinking. The Books page shows what I have read so far."],
+["where to start reading|beginner book|first book|which book first","Try Animal Farm. It is short, easy to read and one of the books I liked most."],
+["dark mode|light mode|=theme","The site follows your device theme. Switch your phone or laptop to dark mode and the site will match it."],
+["work on mobile|mobile friendly|on my phone|=responsive","Yes, the site works on both phones and laptops."],
+["=bug|=error|not working|not loading|=broken","Sorry about that. Try refreshing the page. If an image still does not load, please tell whoever shared this link with you."],
+["zoom image|=zoom|=enlarge|click image","Yes, click any screenshot and it opens in a larger view. Press Close or Escape to go back."],
+["=screenshot|=screenshots|=images|=pictures","All screenshots are on the Screenshots page in the top menu, and each project also shows its steps with images."],
+["how do i navigate|=menu|=navigation|=sitemap|which pages","The top menu has four pages: My projects, Screenshots, Books and About me."],
+["=feedback|=suggestion|suggest improvements|=improve","Thank you. Feedback is always welcome, though this chatbot cannot send messages to me. Please tell whoever shared this link with you."],
+["are you a robot|are you a machine|are you a person|are you human or bot","I am a chatbot, not a person. I only reply with the answers Sunil wrote for me."],
+["=sir|=madam|=bro|=bhai|=dost|=yaar|=bhaiya","Hello! You can just call me Sunil. How can I help?"]
 ];
 BOT.push(...CASUAL.map(([w,a],i)=>({key:"c"+i,chip:"",words:w.split("|"),a})));
 
@@ -435,13 +435,13 @@ addEventListener("error",e=>{const b=e.target.closest&&e.target.closest("[data-l
 
 const num=t=>t.replace(/^\d+\.\s*/,"");
 const walk=p=>`<div class="walk">${p.walk.map((w,i)=>`<div class="step"><div><h3>Step ${i+1}</h3><h4>${esc(num(w.t))}</h4><p>${esc(w.x)}</p></div>${w.src?`<button type="button" class="shot" data-lb="${esc(u(w.src))}" data-cap="${esc("Step "+(i+1)+": "+num(w.t))}"><img src="${esc(u(w.src))}" alt="${esc("Screenshot for step "+(i+1)+": "+num(w.t))}" loading="lazy"></button>`:""}</div>`).join("")}</div>`;
-const card=(p,i)=>`<article class="card"><div class="ch"><span class="num">0${i+1}</span><h2>${esc(p.title)}</h2><span class="status">${esc(p.status)}</span></div><h3>What it is</h3><p class="sum" style="margin-top:0">${esc(p.summary)}</p>${p.walk?walk(p):gal(p.evidence)+`<h3>How it works</h3><ol class="flow">${p.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`}${p.road?`<div class="road"><h3>What I’m adding next</h3><p>${esc(p.road)}</p></div>`:""}${pills(p.stack)}</article>`;
+const card=(p,i)=>`<article class="card"><div class="ch"><span class="num">0${i+1}</span><h2>${esc(p.title)}</h2><span class="status">${esc(p.status)}</span></div><h3>What it is</h3><p class="sum" style="margin-top:0">${esc(p.summary)}</p>${p.walk?walk(p):gal(p.evidence)+`<h3>How it works</h3><ol class="flow">${p.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`}${p.road?`<div class="road"><h3>What I am adding next</h3><p>${esc(p.road)}</p></div>`:""}${pills(p.stack)}</article>`;
 
 const NAV=[["projects","My projects"],["screenshots","Screenshots"],["books","Books"],["about","About me"]];
 const V={
  projects:()=>`<h1>${esc(S.name)}</h1><p class="lead">${esc(S.intro)}</p><p class="meta">${go("screenshots","See all the screenshots in one place")}</p>${PROJECTS.map(card).join("")}`,
  screenshots:()=>`<h1>All the screenshots</h1><p class="meta">Every screenshot from my projects, together on one page. Click any image to zoom in.</p>`+PROJECTS.map(p=>`<h2 class="gh">${esc(p.short)}</h2>${gal(p.evidence||p.walk.filter(w=>w.src).map(w=>({src:w.src,caption:w.t})),1)}`).join(""),
- books:()=>`<h1>Books I’ve read</h1><p class="lead">${esc(B_INTRO)}</p><div class="notes">${BOOKS.map(b=>`<article class="nb"><h3>${esc(b.title)}</h3><p class="meta">${esc(b.author)}, ${esc(b.category)}</p>${b.review||b.notes?`<p>${esc(b.review||b.notes)}</p>`:""}</article>`).join("")}</div>`,
+ books:()=>`<h1>Books I have read</h1><p class="lead">${esc(B_INTRO)}</p><div class="notes">${BOOKS.map(b=>`<article class="nb"><h3>${esc(b.title)}</h3><p class="meta">${esc(b.author)}, ${esc(b.category)}</p>${b.review||b.notes?`<p>${esc(b.review||b.notes)}</p>`:""}</article>`).join("")}</div>`,
  about:()=>`<h1>About me</h1><h2 class="gh">My school years</h2><ul class="tl">${AB.timeline.map(([a,b])=>`<li><b>${esc(a)}</b><span>${md(b)}</span></li>`).join("")}</ul><h2 class="gh">Skills and tools</h2>${pills(AB.skills)}`
 };
 
